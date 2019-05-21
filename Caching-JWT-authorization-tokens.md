@@ -35,4 +35,21 @@ var safetyBuffer = TimeSpan.FromSeconds(20);
 var tokenCache = new TokenCache(tokenProvider, safetyBuffer, myAppCancellationToken);
 ```
 
-## Step 3: Create 
+## Step 3: Create the `BearerTokenCachingHandler`
+
+This is the component that delegates getting and refreshing to the `TokenCache` object from step 2.
+
+```csharp
+var tokenCachingHandler = new BearerTokenCachingHandler(new HttpClientHandler(), tokenCache);
+var theHttpClientThatNeedsTokens = new HttpClient(tokenCachingHandler);
+```
+
+## Step 4: Use the `HttpClient` in your application as usual
+
+With the token caching handler, your application code looks like application code:
+
+```csharp
+var someData = theHttpClientThatNeedsTokens.GetAsync("whatever");
+```
+
+The token will be automatically refreshed behind the scenes when it expires.
