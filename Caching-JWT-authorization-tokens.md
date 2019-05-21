@@ -18,7 +18,7 @@ Here is an example whose constructor signature resembles that of an Auth0 implem
 
 ```csharp
 var tokenProvider = new SomeTokenProvider(
-    someBasicHttpClient: npHttpClient,
+    someBasicHttpClient: new HttpClient(),
     clientId: "my-client-id",
     clientSecret: "my-secret",
     grantType: "client_credentials",
